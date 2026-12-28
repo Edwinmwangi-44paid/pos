@@ -118,7 +118,7 @@ export function Dashboard() {
     {
       label: 'Inventory Value',
       value: formatCurrency(metrics.inventoryValue),
-      sub: `${products.length} active SKUs`,
+      sub: `${products.length} products in catalog`,
       subTone: 'text-muted',
       icon: Boxes,
       accent: 'text-brand bg-blue-50',

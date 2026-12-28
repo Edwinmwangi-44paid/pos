@@ -81,7 +81,7 @@ export function Products() {
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search name, SKU, brand..."
+              placeholder="Search drink name, code, brand..."
               className="pl-8"
             />
           </div>
@@ -109,7 +109,7 @@ export function Products() {
         <TableWrapper>
           <thead>
             <tr>
-              <Th>SKU</Th>
+              <Th>Item Code</Th>
               <Th>Product Name</Th>
               <Th>Category</Th>
               <Th>Size / ABV</Th>
@@ -171,7 +171,7 @@ export function Products() {
         open={open}
         onClose={() => setOpen(false)}
         title="Add New Product"
-        description="Register a new beverage SKU into the retail catalog."
+        description="Add a new drink to your shop catalog."
       >
         <form onSubmit={handleAdd} className="space-y-3">
           <div className="grid grid-cols-2 gap-2.5">
@@ -192,7 +192,7 @@ export function Products() {
               </Select>
             </div>
             <div>
-              <Label>SKU</Label>
+              <Label>Item Code</Label>
               <Input value={sku} onChange={(e) => setSku(e.target.value)} required />
             </div>
             <div>

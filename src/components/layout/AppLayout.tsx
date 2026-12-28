@@ -165,7 +165,7 @@ export function AppLayout() {
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
-                  placeholder="Quick search SKU, receipt..."
+                  placeholder="Search drink name or receipt..."
                   className="h-7 w-52 rounded border border-borderline bg-slate-50 pl-8 pr-2 text-[11px] text-ink placeholder:text-slate-400 focus:bg-white focus:border-brand focus:outline-none"
                 />
               </div>

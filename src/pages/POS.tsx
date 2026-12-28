@@ -222,7 +222,7 @@ export function POS() {
         </div>
       </div>
 
-      {/* Right: Checkout Cart Panel */}
+      {/* Right: Checkout Cart Panel  - this for check ou */}
       <aside className="w-[360px] xl:w-[390px] shrink-0 bg-white flex flex-col h-full">
         {/* Cart Header */}
         <div className="px-3.5 py-3 border-b border-borderline flex items-center justify-between gap-2 bg-slate-50/60">

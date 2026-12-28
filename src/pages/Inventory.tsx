@@ -50,7 +50,7 @@ export function Inventory() {
         <TableWrapper>
           <thead>
             <tr>
-              <Th>SKU</Th>
+              <Th>Item Code</Th>
               <Th>Product</Th>
               <Th className="text-right">In Stock</Th>
               <Th className="text-right">Reorder Level</Th>
@@ -110,7 +110,7 @@ export function Inventory() {
           <thead>
             <tr>
               <Th>Date</Th>
-              <Th>SKU</Th>
+              <Th>Item Code</Th>
               <Th>Product</Th>
               <Th>Type</Th>
               <Th className="text-right">Delta</Th>
