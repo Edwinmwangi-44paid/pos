@@ -82,6 +82,24 @@ export function Dashboard() {
     };
   }, [transactions, expenses, products, range]);
 
+  const livePaymentBreakdown = useMemo(() => {
+    const completed = transactions.filter((t) => t.status === 'completed');
+    const total = completed.reduce((s, t) => s + t.total, 0);
+    const methods = [
+      { name: 'M-Pesa', color: '#16A36A' },
+      { name: 'Cash', color: '#2563EB' },
+      { name: 'Card', color: '#D97706' },
+    ] as const;
+
+    return methods.map((m) => {
+      const sum = completed
+        .filter((t) => t.paymentMethod === m.name)
+        .reduce((s, t) => s + t.total, 0);
+      const value = total > 0 ? Math.round((sum / total) * 100) : 0;
+      return { name: m.name, value, amount: sum, color: m.color };
+    });
+  }, [transactions]);
+
   const kpiCards = [//this for kpi cards purpose
     {
       label: range === 'daily' ? "Today's Sales" : range === 'weekly' ? 'Weekly Sales' : 'Monthly Sales',
@@ -255,35 +273,41 @@ export function Dashboard() {
           </CardHeader>
           <CardContent className="pt-2">
             <div className="h-[145px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={paymentBreakdownData}
-                    dataKey="value"
-                    nameKey="name"
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={40}
-                    outerRadius={62}
-                    paddingAngle={2}
-                  >
-                    {paymentBreakdownData.map((entry) => (
-                      <Cell key={entry.name} fill={entry.color} />
-                    ))}
-                  </Pie>
-                  <Tooltip
-                    formatter={(val: number) => `${val}%`}
-                    contentStyle={{
-                      fontSize: 11,
-                      borderColor: '#E2E8F0',
-                      borderRadius: 4,
-                    }}
-                  />
-                </PieChart>
-              </ResponsiveContainer>
+              {livePaymentBreakdown.every((item) => item.value === 0) ? (
+                <div className="h-full flex items-center justify-center text-[11px] text-muted">
+                  No sales recorded yet
+                </div>
+              ) : (
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={livePaymentBreakdown}
+                      dataKey="value"
+                      nameKey="name"
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={40}
+                      outerRadius={62}
+                      paddingAngle={2}
+                    >
+                      {livePaymentBreakdown.map((entry) => (
+                        <Cell key={entry.name} fill={entry.color} />
+                      ))}
+                    </Pie>
+                    <Tooltip
+                      formatter={(val: number) => `${val}%`}
+                      contentStyle={{
+                        fontSize: 11,
+                        borderColor: '#E2E8F0',
+                        borderRadius: 4,
+                      }}
+                    />
+                  </PieChart>
+                </ResponsiveContainer>
+              )}
             </div>
-            <div className="grid grid-cols-2 gap-1.5 mt-2">
-              {paymentBreakdownData.map((item) => (
+            <div className="grid grid-cols-3 gap-1.5 mt-2">
+              {livePaymentBreakdown.map((item) => (
                 <div
                   key={item.name}
                   className="flex items-center justify-between px-2 py-1 rounded bg-slate-50 border border-borderline text-[11px]"
