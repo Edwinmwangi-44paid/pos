@@ -43,20 +43,28 @@ export function Dashboard() {
   const { transactions, expenses, products } = useAppStore();
 
   const metrics = useMemo(() => {
-    const completed = transactions.filter((t) => t.status === 'completed');
-    const multiplier = range === 'daily' ? 1 : range === 'weekly' ? 6.8 : 26.4;
-    const baseSales = completed.reduce((s, t) => s + t.total, 0);
-    const baseCost = completed.reduce((s, t) => s + t.costTotal, 0);
-    const sales = baseSales * multiplier;
-    const grossProfit = (baseSales - baseCost) * multiplier;
+    const now = new Date();
+    const todayStr = now.toISOString().slice(0, 10);
+    const weekAgo = new Date(now.getTime() - 7 * 86400000);
+    const monthAgo = new Date(now.getTime() - 30 * 86400000);
+
+    const inRange = (iso: string) => {
+      if (range === 'daily') return iso.slice(0, 10) === todayStr;
+      const d = new Date(iso);
+      return range === 'weekly' ? d >= weekAgo : d >= monthAgo;
+    };
+
+    const completed = transactions.filter(
+      (t) => t.status === 'completed' && inRange(t.timestamp)
+    );
+    const sales = completed.reduce((s, t) => s + t.total, 0);
+    const cost = completed.reduce((s, t) => s + t.costTotal, 0);
+    const grossProfit = sales - cost;
     const marginPct = sales > 0 ? (grossProfit / sales) * 100 : 0;
-    const txCount = Math.round(completed.length * multiplier);
-    const opExpenses =
-      range === 'daily'
-        ? 485.5
-        : range === 'weekly'
-        ? 1820.4
-        : expenses.reduce((s, e) => s + e.amount, 0);
+    const txCount = completed.length;
+    const opExpenses = expenses
+      .filter((e) => inRange(e.date))
+      .reduce((s, e) => s + e.amount, 0);
     const inventoryValue = products.reduce(
       (s, p) => s + p.costPrice * p.stock,
       0
@@ -74,7 +82,7 @@ export function Dashboard() {
     };
   }, [transactions, expenses, products, range]);
 
-  const kpiCards = [
+  const kpiCards = [//this for kpi cards purpose
     {
       label: range === 'daily' ? "Today's Sales" : range === 'weekly' ? 'Weekly Sales' : 'Monthly Sales',
       value: formatCurrency(metrics.sales),
@@ -331,8 +339,8 @@ export function Dashboard() {
                         tx.status === 'completed'
                           ? 'success'
                           : tx.status === 'refunded'
-                          ? 'warning'
-                          : 'danger'
+                            ? 'warning'
+                            : 'danger'
                       }
                     >
                       {tx.status}

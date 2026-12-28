@@ -5,8 +5,8 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function formatCurrency(value: number, currency = '$'): string {
-  const formatted = Math.abs(value).toLocaleString('en-US', {
+export function formatCurrency(value: number, currency = 'KES '): string {
+  const formatted = Math.abs(value).toLocaleString('en-KE', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });

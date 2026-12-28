@@ -1,12 +1,5 @@
 import { create } from 'zustand';
-import {
-  initialExpenses,
-  initialProducts,
-  initialPurchaseOrders,
-  initialStockAdjustments,
-  initialSuppliers,
-  initialTransactions,
-} from '@/data/mockData';
+import { persist } from 'zustand/middleware';
 import {
   CartItem,
   Expense,
@@ -61,19 +54,21 @@ interface AppState {
   triggerSync: () => void;
 }
 
-export const useAppStore = create<AppState>((set, get) => ({
-  products: initialProducts,
-  suppliers: initialSuppliers,
-  purchaseOrders: initialPurchaseOrders,
-  transactions: initialTransactions,
-  expenses: initialExpenses,
-  stockAdjustments: initialStockAdjustments,
-  cart: [],
-  heldOrders: [],
-  cartDiscount: 0,
-  customerName: 'Walk-in Customer',
-  syncStatus: 'synced',
-  lastSyncedAt: 'Just now',
+export const useAppStore = create<AppState>()(
+  persist(
+    (set, get) => ({
+      products: [],
+      suppliers: [],
+      purchaseOrders: [],
+      transactions: [],
+      expenses: [],
+      stockAdjustments: [],
+      cart: [],
+      heldOrders: [],
+      cartDiscount: 0,
+      customerName: 'Walk-in Customer',
+      syncStatus: 'synced',
+      lastSyncedAt: 'Not synced',
 
   addToCart: (product) =>
     set((state) => {
@@ -274,4 +269,9 @@ export const useAppStore = create<AppState>((set, get) => ({
       });
     }, 900);
   },
-}));
+    }),
+    {
+      name: 'remuwa-pos-storage',
+    }
+  )
+);

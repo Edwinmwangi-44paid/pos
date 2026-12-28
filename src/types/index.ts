@@ -6,7 +6,7 @@ export type ProductCategory =
   | 'Mixers & Soft Drinks'
   | 'Liqueurs';
 
-export type PaymentMethod = 'Cash' | 'Card' | 'Mobile Money' | 'Split';
+export type PaymentMethod = 'Cash' | 'Card' | 'M-Pesa';
 
 export type StockStatus = 'in_stock' | 'low_stock' | 'out_of_stock';
 
@@ -85,7 +85,7 @@ export interface Transaction {
 export interface Expense {
   id: string;
   date: string;
-  category: 'Rent' | 'Utilities' | 'Payroll' | 'Delivery' | 'Marketing' | 'Maintenance' | 'Supplies';
+  category: 'Rent' | 'Electricity' | 'Transport' | 'Salaries' | 'Utilities' | 'Other operating expenses';
   description: string;
   paymentMethod: 'Bank Transfer' | 'Cash' | 'Card';
   amount: number;

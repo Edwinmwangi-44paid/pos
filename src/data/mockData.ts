@@ -398,7 +398,7 @@ export const initialTransactions: Transaction[] = [
     tax: 6.8,
     total: 91.79,
     costTotal: 58.0,
-    paymentMethod: 'Mobile Money',
+    paymentMethod: 'M-Pesa',
     status: 'completed',
   },
   {
@@ -413,7 +413,7 @@ export const initialTransactions: Transaction[] = [
     tax: 31.35,
     total: 423.22,
     costTotal: 276.4,
-    paymentMethod: 'Split',
+    paymentMethod: 'Card',
     status: 'completed',
   },
   {
@@ -458,7 +458,7 @@ export const initialTransactions: Transaction[] = [
     tax: 10.0,
     total: 134.98,
     costTotal: 88.0,
-    paymentMethod: 'Mobile Money',
+    paymentMethod: 'M-Pesa',
     status: 'completed',
   },
 ];
@@ -643,8 +643,7 @@ export const salesChartData = {
 };
 
 export const paymentBreakdownData = [
-  { name: 'Card', value: 52, color: '#2563EB' },
-  { name: 'Cash', value: 24, color: '#16A36A' },
-  { name: 'Mobile Money', value: 16, color: '#D97706' },
-  { name: 'Split', value: 8, color: '#64748B' },
+  { name: 'M-Pesa', value: 48, color: '#16A36A' },
+  { name: 'Cash', value: 32, color: '#2563EB' },
+  { name: 'Card', value: 20, color: '#D97706' },
 ];

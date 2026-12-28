@@ -50,7 +50,7 @@ export function AppLayout() {
   const location = useLocation();
   const { syncStatus, lastSyncedAt, triggerSync, products } = useAppStore();
   const meta = routeTitles[location.pathname] ?? {
-    title: 'CellarPoint POS',
+    title: 'Remuwa POS',
     subtitle: 'Retail Management',
   };
 
@@ -68,7 +68,7 @@ export function AppLayout() {
           </div>
           <div className="min-w-0 leading-tight">
             <div className="text-[12px] font-semibold text-white truncate">
-              CellarPoint POS
+              Remuwa POS
             </div>
             <div className="text-[10px] text-slate-400 truncate">
               Wines &amp; Spirits Retail
