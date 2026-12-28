@@ -419,25 +419,25 @@ export function POS() {
                   type="button"
                   size="xs"
                   variant="secondary"
-                  onClick={() => setAmountTendered('20')}
+                  onClick={() => setAmountTendered('500')}
                 >
-                  $20
+                  KSh 500
                 </Button>
                 <Button
                   type="button"
                   size="xs"
                   variant="secondary"
-                  onClick={() => setAmountTendered('50')}
+                  onClick={() => setAmountTendered('1000')}
                 >
-                  $50
+                  KSh 1,000
                 </Button>
                 <Button
                   type="button"
                   size="xs"
                   variant="secondary"
-                  onClick={() => setAmountTendered('100')}
+                  onClick={() => setAmountTendered('2000')}
                 >
-                  $100
+                  KSh 2,000
                 </Button>
               </div>
               <div className="flex items-center justify-between pt-2 border-t border-borderline text-[13px] font-bold">

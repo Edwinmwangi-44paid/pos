@@ -136,7 +136,7 @@ export function Expenses() {
             />
           </div>
           <div>
-            <Label>Amount (KES)</Label>
+            <Label>Amount (KSh)</Label>
             <Input
               type="number"
               step="0.01"

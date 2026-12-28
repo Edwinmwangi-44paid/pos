@@ -219,7 +219,7 @@ export function Products() {
               <Input value={size} onChange={(e) => setSize(e.target.value)} />
             </div>
             <div>
-              <Label>Cost Price ($)</Label>
+              <Label>Cost Price (KSh)</Label>
               <Input
                 type="number"
                 step="0.01"
@@ -229,7 +229,7 @@ export function Products() {
               />
             </div>
             <div>
-              <Label>Sell Price ($)</Label>
+              <Label>Sell Price (KSh)</Label>
               <Input
                 type="number"
                 step="0.01"

@@ -228,7 +228,7 @@ export function Dashboard() {
                   <Area
                     type="monotone"
                     dataKey="sales"
-                    name="Sales ($)"
+                    name="Sales (KSh)"
                     stroke="#2563EB"
                     strokeWidth={1.75}
                     fillOpacity={1}
@@ -237,7 +237,7 @@ export function Dashboard() {
                   <Area
                     type="monotone"
                     dataKey="profit"
-                    name="Gross Profit ($)"
+                    name="Gross Profit (KSh)"
                     stroke="#16A36A"
                     strokeWidth={1.5}
                     fill="transparent"

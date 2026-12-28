@@ -66,7 +66,7 @@ export function Reports() {
       <Card>
         <CardHeader>
           <CardTitle>Weekly Sales vs. Gross Profit</CardTitle>
-          <span className="text-[10px] text-muted">KES</span>
+          <span className="text-[10px] text-muted">KSh</span>
         </CardHeader>
         <CardContent>
           <div className="h-[260px] w-full">
