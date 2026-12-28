@@ -14,6 +14,7 @@ import {
 } from '@/components/ui';
 import { useAppStore } from '@/store/useAppStore';
 import { ProductCategory } from '@/types';
+import { PRODUCT_NAME_OPTIONS } from '@/data/productOptions';
 import { formatCurrency } from '@/lib/utils';
 
 export function Products() {
@@ -176,7 +177,19 @@ export function Products() {
           <div className="grid grid-cols-2 gap-2.5">
             <div className="col-span-2">
               <Label>Product Name</Label>
-              <Input value={name} onChange={(e) => setName(e.target.value)} required />
+              <Select
+                className="w-full"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+              >
+                <option value="">Select a product...</option>
+                {PRODUCT_NAME_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </Select>
             </div>
             <div>
               <Label>SKU</Label>
