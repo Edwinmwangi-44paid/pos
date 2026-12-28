@@ -155,8 +155,8 @@ export const useAppStore = create<AppState>()(
     );
     const discount = subtotal * (state.cartDiscount / 100);
     const taxable = subtotal - discount;
-    const tax = taxable * 0.08;
-    const total = taxable + tax;
+    const tax = 0;
+    const total = taxable;
     const costTotal = state.cart.reduce(
       (sum, item) => sum + item.product.costPrice * item.quantity,
       0
@@ -185,9 +185,24 @@ export const useAppStore = create<AppState>()(
       return { ...prod, stock: Math.max(0, prod.stock - cartItem.quantity) };
     });
 
+    const newAdjustments: StockAdjustment[] = state.cart.map((cartItem) => ({
+      id: `sa-${Date.now()}-${cartItem.product.id}`,
+      date: new Date().toISOString(),
+      productId: cartItem.product.id,
+      productName: cartItem.product.name,
+      sku: cartItem.product.sku,
+      type: 'sale',
+      quantityDelta: -cartItem.quantity,
+      previousStock: cartItem.product.stock,
+      newStock: Math.max(0, cartItem.product.stock - cartItem.quantity),
+      user: 'Elena Rostova',
+      note: `Sold on ${newTx.receiptNo}`,
+    }));
+
     set({
       transactions: [newTx, ...state.transactions],
       products: updatedProducts,
+      stockAdjustments: [...newAdjustments, ...state.stockAdjustments],
       cart: [],
       cartDiscount: 0,
       customerName: 'Walk-in Customer',

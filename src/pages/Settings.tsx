@@ -6,7 +6,7 @@ import { useAppStore } from '@/store/useAppStore';
 export function Settings() {
   const { syncStatus, lastSyncedAt, triggerSync } = useAppStore();
   const [storeName, setStoreName] = useState('Remuwa Wines & Spirits');
-  const [taxRate, setTaxRate] = useState('8.0');
+  const [taxRate, setTaxRate] = useState('0.0');
   const [currency, setCurrency] = useState('KSh');
   const [saved, setSaved] = useState(false);
   const [ageRestriction, setAgeRestriction] = useState(true);

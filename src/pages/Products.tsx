@@ -62,7 +62,7 @@ export function Products() {
       reorderLevel: 8,
       supplierId: suppliers[0]?.id ?? 'sup-1',
       unit: 'Bottle',
-      taxRate: 8,
+      taxRate: 0,
     });
     setOpen(false);
     setName('');

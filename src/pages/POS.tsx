@@ -78,8 +78,8 @@ export function POS() {
   );
   const discountAmount = subtotal * (cartDiscount / 100);
   const taxable = subtotal - discountAmount;
-  const tax = taxable * 0.08;
-  const total = taxable + tax;
+  const tax = 0;
+  const total = taxable;
   const tenderedNum = parseFloat(amountTendered) || 0;
   const changeDue = Math.max(0, tenderedNum - total);
 
@@ -337,7 +337,7 @@ export function POS() {
               <span className="font-numeric">{formatCurrency(subtotal)}</span>
             </div>
             <div className="flex justify-between text-muted">
-              <span>Tax (8%)</span>
+              <span>Tax (0%)</span>
               <span className="font-numeric">{formatCurrency(tax)}</span>
             </div>
             <div className="flex justify-between items-baseline pt-2 border-t border-borderline">
